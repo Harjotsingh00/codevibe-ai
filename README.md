@@ -1,272 +1,432 @@
-CodeVibe AI
+CodeVibe AI — AWS Lambda Ready 🚀
 
-An AI-powered coding assistant built with a browser frontend, FastAPI
-backend, and Google's Gemini API.
+Built with Python, FastAPI, Google Gemini and a serverless-first deployment architecture.
 
-Overview
 
-CodeVibe AI is a lightweight AI coding assistant developed as an
-internship project. Users can submit programming-related prompts through
-a web interface and receive AI-generated responses.
 
-Technology Stack
+### Make the edit directly on GitHub
 
-Frontend: HTML, CSS, JavaScript
 
-Backend: Python + FastAPI
+Open your repository:
 
-Local server: Uvicorn
 
-AI SDK: Google GenAI (google-genai)
+:contentReference[oaicite:0]{index=0}
 
-AI model: Gemini 2.5 Flash
 
-Serverless adapter: Mangum
+Then:
 
-Configuration: Environment variables / python-dotenv
 
-Target cloud: AWS Lambda + Lambda Function URL
+1. Open **`README.md`**
+2. Click the **pencil ✏️ Edit this file** button
+3. Press **Ctrl+A**
+4. Paste the README above
+5. Click **Commit changes**
+6. Select **Commit directly to the `main` branch**
+7. Commit message:
+   ```text
+   Update project README
+Click Commit changes
 
-Features
+After that, refresh the repository and GitHub will render the README professionally.
 
-AI-powered coding assistance
+One important point: don't add your actual AWS URL yet. Once AWS is genuinely deployed, we'll add the live “🚀 Live Demo” section at the top. This keeps the README factually accurate.
 
-Browser-based chat interface
+keep in one file, one block
+# ⚡ CodeVibe AI
 
-FastAPI backend API
 
-Streaming AI responses
+### AI-Powered Coding Assistant
 
-System-level assistant instructions
 
-Environment-variable based API-key management
+CodeVibe AI is an AI-powered coding assistant built to help developers and learners with programming questions, code generation, debugging, explanations, and technical problem-solving.
 
-AWS Lambda-compatible backend
 
-Local Lambda-handler validation
+The project combines a browser-based interface with a Python FastAPI backend and Google's Gemini API. The backend is also prepared for serverless deployment using AWS Lambda and Mangum.
 
-Architecture
 
-User Browser
-     |
-     v
-Frontend (HTML/CSS/JS)
-     |
-     v
-FastAPI /api/chat
-     |
-     v
-Google GenAI SDK
-     |
-     v
-Gemini 2.5 Flash
-     |
-     v
-Streaming response
-     |
-     v
-Browser UI
+---
 
-Planned cloud architecture:
 
-Browser -> AWS Lambda Function URL -> Mangum -> FastAPI -> Gemini API
+## 🚀 Project Overview
 
-Project Structure
 
-codevibe/
+CodeVibe AI provides a simple conversational interface where users can interact with an AI coding assistant.
+
+
+### Architecture
+
+
+```text
+┌─────────────────────┐
+│     User Browser    │
+│  HTML / CSS / JS    │
+└──────────┬──────────┘
+           │
+           │ HTTP Request
+           ▼
+┌─────────────────────┐
+│     FastAPI API     │
+│    Python Backend   │
+└──────────┬──────────┘
+           │
+           │ Google GenAI SDK
+           ▼
+┌─────────────────────┐
+│    Gemini 2.5 Flash │
+│    Generative AI    │
+└──────────┬──────────┘
+           │
+           │ Generated Response
+           ▼
+┌─────────────────────┐
+│     User Browser    │
+└─────────────────────┘
+Planned AWS Architecture
+User
+ │
+ ▼
+AWS Lambda Function URL
+ │
+ ▼
+Mangum
+ │
+ ▼
+FastAPI
+ │
+ ▼
+Google Gemini API
+✨ Features
+🤖 AI-powered coding assistance
+💬 Conversational programming interface
+🧠 Gemini-powered responses
+⚡ Streaming AI responses
+🌐 Browser-based frontend
+🐍 FastAPI Python backend
+🔐 Environment-variable based API-key management
+☁️ AWS Lambda-compatible architecture
+🔌 Mangum ASGI-to-Lambda adapter
+🧪 Local Lambda-handler validation
+📦 Clean AWS deployment package preparation
+🛠️ Technology Stack
+Category	Technology
+Frontend	HTML, CSS, JavaScript
+Backend	Python
+API Framework	FastAPI
+Development Server	Uvicorn
+AI SDK	Google GenAI (google-genai)
+AI Model	Gemini 2.5 Flash
+Serverless Adapter	Mangum
+Configuration	Environment Variables / python-dotenv
+Cloud Target	AWS Lambda
+Version Control	Git & GitHub
+📁 Project Structure
+codevibe-ai/
+│
 ├── backend/
 │   ├── __init__.py
 │   ├── main.py
 │   ├── lambda_handler.py
-│   ├── requirements.txt
-│   └── .env                 # Local only - never commit
+│   └── requirements.txt
+│
 ├── frontend/
 │   └── index.html
-├── lambda-deployment/       # Local AWS packaging workspace
-├── codevibe-lambda.zip      # Generated deployment package
-├── .gitignore
+│
 ├── .dockerignore
-└── Dockerfile
-
-Local Setup
-
-1. Clone
-
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd codevibe
-
-2. Create a virtual environment
-
-Windows:
-
+├── .gitignore
+├── Dockerfile
+└── README.md
+Important Files
+File	Purpose
+backend/main.py	FastAPI application and Gemini integration
+backend/lambda_handler.py	Mangum adapter for AWS Lambda
+backend/requirements.txt	Python dependencies
+frontend/index.html	CodeVibe AI frontend
+.gitignore	Prevents secrets and unnecessary files from being committed
+Dockerfile	Containerization configuration
+README.md	Project documentation
+⚙️ How It Works
+The user opens the CodeVibe AI interface.
+The user enters a programming-related prompt.
+The frontend sends the request to the FastAPI backend.
+FastAPI processes the request.
+The Google GenAI SDK sends the prompt to Gemini.
+Gemini 2.5 Flash generates the response.
+The backend streams the generated content.
+The frontend displays the AI response.
+💻 Local Installation
+Prerequisites
+Python 3.12+
+Git
+Gemini API key
+Modern web browser
+1. Clone the Repository
+git clone https://github.com/Harjotsingh00/codevibe-ai.git
+cd codevibe-ai
+2. Create a Virtual Environment
+Windows
 python -m venv .venv
 .venv\Scripts\activate
-
-3. Install dependencies
-
+3. Install Dependencies
 pip install -r backend\requirements.txt
+🔑 API Key Configuration
 
-4. Configure Gemini
+Create:
 
-Create backend/.env:
+backend/.env
+
+Add:
 
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 
-Never commit the real key.
+Replace YOUR_GEMINI_API_KEY with your actual Gemini API key.
 
-5. Run
+⚠️ Never commit your .env file or actual API key to GitHub.
+
+The repository's .gitignore is configured to exclude environment files.
+
+▶️ Run Locally
+
+Navigate into the backend:
 
 cd backend
+
+Start the FastAPI server:
+
 uvicorn main:app --reload
 
-Open http://127.0.0.1:8000.
+Open:
 
-Environment Variables
-
-Variable           Required   Description
-
-GEMINI_API_KEY   Yes        Gemini API credential
-
-For local development it is loaded from backend/.env. For AWS Lambda
-it should be configured as a Lambda environment variable.
-
-API
-
+http://127.0.0.1:8000
+🔌 API Endpoints
 GET /
 
-Serves the CodeVibe frontend.
+Serves the CodeVibe AI frontend.
 
 POST /api/chat
 
-Accepts a user message and returns an AI-generated response using
-Gemini. The backend supports streaming generated content to the
-frontend.
+Accepts a user message and generates an AI response through Gemini.
 
-AWS Lambda Readiness
+The backend supports streaming generated content back to the frontend.
 
-The project includes backend/lambda_handler.py using Mangum to expose
-the FastAPI application to AWS Lambda.
+☁️ AWS Lambda Deployment
 
-Planned AWS configuration:
+CodeVibe AI has been designed to support serverless deployment using AWS Lambda.
 
-Runtime: Python 3.12
+The project includes:
 
-Architecture: x86_64
+backend/lambda_handler.py
 
-Handler: backend.lambda_handler.handler
+which uses Mangum to adapt the FastAPI ASGI application for AWS Lambda.
 
-Trigger: Lambda Function URL
+Intended AWS Configuration
+Configuration	Value
+Runtime	Python 3.12
+Architecture	x86_64
+Handler	backend.lambda_handler.handler
+Trigger	Lambda Function URL
+Environment Variable	GEMINI_API_KEY
+AWS Deployment Architecture
+                    ┌────────────────────┐
+                    │      Browser       │
+                    └─────────┬──────────┘
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │ AWS Lambda URL     │
+                    └─────────┬──────────┘
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │      Mangum        │
+                    └─────────┬──────────┘
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │      FastAPI       │
+                    └─────────┬──────────┘
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │  Google Gemini API │
+                    └────────────────────┘
+🧪 Deployment Validation
 
-Secret: GEMINI_API_KEY as a Lambda environment variable
+Before AWS deployment, the Lambda environment was validated locally.
 
-Current deployment status
+The following checks were completed:
 
-AWS deployment is pending account activation.
+✅ FastAPI server started successfully
+✅ Frontend served successfully
+✅ Gemini integration tested successfully
+✅ Gemini SDK migrated to google-genai
+✅ Gemini 2.5 Flash integration tested
+✅ Streaming response tested
+✅ Mangum handler imported successfully
+✅ Lambda handler simulated locally
+✅ AWS deployment package prepared
+✅ .env excluded from deployment package
+✅ backend/lambda_handler.py verified inside deployment package
+✅ frontend/index.html verified inside deployment package
 
-The project has been prepared and locally validated for AWS Lambda
-deployment, but a live AWS endpoint has not yet been generated because
-the AWS account currently requires completion of account
-setup/activation.
+The prepared deployment ZIP was approximately 13.22 MB compressed.
 
-Security
+🔄 Gemini SDK Migration
 
-The Gemini API key must never be committed to GitHub.
+During development, the project originally used:
 
-Recommended .gitignore entries:
+google-generativeai
 
+The integration was migrated to Google's current:
+
+google-genai
+
+SDK.
+
+The project now uses the client-based GenAI interface and Gemini 2.5 Flash.
+
+This migration removes dependence on the deprecated google-generativeai package.
+
+🔐 Security
+
+The Gemini API key is stored outside the source code during local development:
+
+backend/.env
+
+The .env file is excluded using .gitignore.
+
+Deployment artifacts containing secrets are also excluded from version control.
+
+Never commit:
 .env
-venv/
-.venv/
-__pycache__/
-*.pyc
-lambda-deployment/
-codevibe-lambda.zip
-
-Before pushing:
-
-git status
+*.env
+Verify the environment file is ignored
 git check-ignore -v backend\.env
 
-If an API key is ever accidentally committed, revoke/rotate it
-immediately and remove the secret from Git history. Deleting it only
-from the latest version is not sufficient.
+If an API key is accidentally exposed publicly, immediately revoke or rotate the key.
 
-Validation Completed
+🐛 Troubleshooting
+Frontend Returns 500 Internal Server Error
 
-Frontend served successfully through FastAPI
+Check that:
 
-FastAPI server started successfully
+frontend/index.html
 
-Gemini integration tested successfully
+exists.
 
-Migrated from deprecated google-generativeai to google-genai
+Also verify that the frontend path configured in backend/main.py points to the correct project-level frontend directory.
 
-Gemini streaming response tested successfully
+Gemini API Key Error
 
-Mangum Lambda handler imported successfully
+If you see:
 
-Lambda handler simulated locally
+No API key was provided
 
-Deployment package imported successfully
+verify that:
 
-.env excluded from deployment ZIP
+backend/.env
 
-backend/lambda_handler.py verified inside ZIP
+contains:
 
-frontend/index.html verified inside ZIP
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+Mangum Import Error
 
-Deployment ZIP compressed size verified at approximately 13.22 MB
+If VS Code shows:
 
-Troubleshooting
+Import "mangum" could not be resolved
 
-Frontend returns 500
+make sure the selected Python interpreter is the environment where Mangum is installed.
 
-Check that frontend/index.html exists and that the frontend path in
-backend/main.py points to the project-level frontend directory.
+Install it with:
 
-Gemini model error
+pip install mangum
+📊 Current Project Status
+Component	Status
+Frontend	🟢 Working
+FastAPI Backend	🟢 Working
+Gemini Integration	🟢 Working
+Gemini SDK	🟢 google-genai
+Gemini Model	🟢 Gemini 2.5 Flash
+Streaming	🟢 Working
+Mangum	🟢 Configured
+Lambda Handler	🟢 Locally Validated
+Deployment Package	🟢 Prepared
+Secret Exclusion	🟢 Verified
+GitHub Repository	🟢 Published
+AWS Live Deployment	🟡 Pending Account Activation
+🚧 AWS Deployment Status
 
-The project migrated to the current google-genai SDK and uses Gemini
-2.5 Flash.
+The project is currently prepared for AWS Lambda deployment.
 
-API key error
+The live AWS deployment is pending because the AWS account requires completion of account activation.
 
-For local development, verify backend/.env contains GEMINI_API_KEY.
-For AWS, verify the Lambda environment variable.
+Therefore:
 
-Mangum unresolved in VS Code
+CodeVibe AI is currently locally tested and AWS Lambda-ready, but the live AWS endpoint is pending account activation.
 
-Select the Python interpreter where mangum is installed.
+Once AWS access is activated, the remaining process is:
 
-Future Improvements
+AWS Account Activation
+        ↓
+Create Lambda Function
+        ↓
+Upload Deployment ZIP
+        ↓
+Configure GEMINI_API_KEY
+        ↓
+Set Handler
+        ↓
+Create Lambda Function URL
+        ↓
+Test Live Application
+        ↓
+Add Live URL to README
+🔮 Future Enhancements
+🔐 Authentication and authorization
+🚦 Rate limiting
+💾 Conversation history
+🧪 Automated backend testing
+🔄 GitHub Actions CI/CD
+🎨 Improved UI/UX
+📝 Better code syntax highlighting
+📋 Code-copy functionality
+♿ Accessibility improvements
+☁️ Complete AWS serverless deployment
+🌐 Custom domain
+🎓 Internship Project
 
-Complete AWS Lambda deployment after account activation
+CodeVibe AI was developed as an internship project to demonstrate practical skills in:
 
-Publish a live deployment URL
-
-Add authentication and rate limiting for public use
-
-Add automated tests
-
-Add conversation persistence if required
-
-Improve syntax highlighting and code-copy functionality
-
-Add GitHub Actions CI/CD
-
-Improve accessibility and responsive UX
-
-Author
+Generative AI
+Python
+FastAPI
+Google Gemini
+API development
+Frontend development
+Environment-based configuration
+Serverless architecture
+AWS Lambda preparation
+Git and GitHub
+Secure API credential management
+👨‍💻 Author
 
 Harjot Singh
+
 B.Tech AI & Data Science Student
 
-Project Status
+GitHub:
+https://github.com/Harjotsingh00
 
-Development: Completed
+📄 Project Documentation
 
-Local AI functionality: Working
+Detailed project documentation is available as part of the internship submission.
 
-Lambda compatibility: Locally validated
+⭐ Acknowledgements
+Google Gemini / Google GenAI
+FastAPI
+Mangum
+AWS Lambda
+Python
+GitHub
+🚀 CodeVibe AI
 
-AWS deployment: Pending account activation
+Built with Python, FastAPI, Google Gemini, and a serverless-ready architecture.
