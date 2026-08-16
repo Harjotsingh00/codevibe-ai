@@ -1,0 +1,27 @@
+# Environment variables / secrets
+.env
+*.env
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE / editor files
+.vscode/
+.idea/
+
+# AWS deployment artifacts
+lambda-deployment/
+codevibe-lambda.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

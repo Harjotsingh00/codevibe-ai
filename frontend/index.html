@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVibe AI | Algorithm Tutor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gray-800 border-b border-gray-700 p-4 shadow-md">
+        <h1 class="text-2xl font-bold text-blue-400">CodeVibe AI 👨‍💻</h1>
+        <p class="text-sm text-gray-400">Your Algorithmic Co-Pilot</p>
+    </header>
+
+    <!-- Chat Container -->
+    <main id="chat-container" class="flex-1 overflow-y-auto p-4 space-y-4 max-w-4xl mx-auto w-full">
+        <!-- Initial Greeting -->
+        <div class="bg-gray-800 rounded-lg p-4 w-[85%] shadow">
+            <p class="text-gray-200">Hello! I'm CodeVibe. What coding challenge are we tackling today?</p>
+        </div>
+    </main>
+
+    <!-- Input Area -->
+    <footer class="p-4 bg-gray-800 border-t border-gray-700">
+        <div class="max-w-4xl mx-auto flex gap-2">
+            <input type="text" id="user-input" class="flex-1 bg-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., How do I reverse a linked list?">
+            <button id="send-btn" class="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg font-semibold shadow-md">Send</button>
+        </div>
+    </footer>
+
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // 1. Add User Message to UI
+            appendMessage(message, 'user');
+            userInput.value = '';
+            
+            // 2. Prepare AI Response Container
+            const aiMessageDiv = appendMessage('...', 'ai');
+            const aiContent = aiMessageDiv.querySelector('.content');
+            let fullText = "";
+
+            try {
+                // 3. Fetch Stream from Backend
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+
+                // 4. Parse Server-Sent Events (SSE)
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    
+                    const chunk = decoder.decode(value, { stream: true });
+                    const lines = chunk.split('\n');
+                    
+                    for (let line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const dataStr = line.substring(6);
+                            if (dataStr === '[DONE]') return; // Stream complete
+                            
+                            try {
+                                const parsed = JSON.parse(dataStr);
+                                fullText += parsed.text;
+                                // Render markdown dynamically
+                                aiContent.innerHTML = marked.parse(fullText);
+                                chatContainer.scrollTop = chatContainer.scrollHeight;
+                            } catch (e) {
+                                console.error("Error parsing stream chunk", e);
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                aiContent.innerHTML = "<span class='text-red-400'>Error connecting to server.</span>";
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const wrapper = document.createElement('div');
+            const isUser = sender === 'user';
+            
+            wrapper.className = `rounded-lg p-4 shadow ${isUser ? 'bg-blue-600 ml-auto w-[80%]' : 'bg-gray-800 w-[95%] overflow-x-auto'}`;
+            
+            wrapper.innerHTML = `<div class="content prose prose-invert max-w-none">${isUser ? text : text}</div>`;
+            chatContainer.appendChild(wrapper);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            return wrapper;
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
