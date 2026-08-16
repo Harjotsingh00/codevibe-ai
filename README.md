@@ -1,37 +1,3 @@
-CodeVibe AI — AWS Lambda Ready 🚀
-
-Built with Python, FastAPI, Google Gemini and a serverless-first deployment architecture.
-
-
-
-### Make the edit directly on GitHub
-
-
-Open your repository:
-
-
-:contentReference[oaicite:0]{index=0}
-
-
-Then:
-
-
-1. Open **`README.md`**
-2. Click the **pencil ✏️ Edit this file** button
-3. Press **Ctrl+A**
-4. Paste the README above
-5. Click **Commit changes**
-6. Select **Commit directly to the `main` branch**
-7. Commit message:
-   ```text
-   Update project README
-Click Commit changes
-
-After that, refresh the repository and GitHub will render the README professionally.
-
-One important point: don't add your actual AWS URL yet. Once AWS is genuinely deployed, we'll add the live “🚀 Live Demo” section at the top. This keeps the README factually accurate.
-
-keep in one file, one block
 # ⚡ CodeVibe AI
 
 
@@ -45,7 +11,6 @@ The project combines a browser-based interface with a Python FastAPI backend and
 
 
 ---
-
 
 ## 🚀 Project Overview
 
@@ -81,6 +46,7 @@ CodeVibe AI provides a simple conversational interface where users can interact 
 ┌─────────────────────┐
 │     User Browser    │
 └─────────────────────┘
+
 Planned AWS Architecture
 User
  │
@@ -95,7 +61,9 @@ FastAPI
  │
  ▼
 Google Gemini API
-✨ Features
+
+### ✨ Features
+
 🤖 AI-powered coding assistance
 💬 Conversational programming interface
 🧠 Gemini-powered responses
@@ -107,7 +75,8 @@ Google Gemini API
 🔌 Mangum ASGI-to-Lambda adapter
 🧪 Local Lambda-handler validation
 📦 Clean AWS deployment package preparation
-🛠️ Technology Stack
+
+### 🛠️ Technology Stack
 Category	Technology
 Frontend	HTML, CSS, JavaScript
 Backend	Python
@@ -119,7 +88,8 @@ Serverless Adapter	Mangum
 Configuration	Environment Variables / python-dotenv
 Cloud Target	AWS Lambda
 Version Control	Git & GitHub
-📁 Project Structure
+
+###📁 Project Structure
 codevibe-ai/
 │
 ├── backend/
@@ -135,7 +105,8 @@ codevibe-ai/
 ├── .gitignore
 ├── Dockerfile
 └── README.md
-Important Files
+
+###Important Files
 File	Purpose
 backend/main.py	FastAPI application and Gemini integration
 backend/lambda_handler.py	Mangum adapter for AWS Lambda
@@ -144,7 +115,8 @@ frontend/index.html	CodeVibe AI frontend
 .gitignore	Prevents secrets and unnecessary files from being committed
 Dockerfile	Containerization configuration
 README.md	Project documentation
-⚙️ How It Works
+
+###⚙️ How It Works
 The user opens the CodeVibe AI interface.
 The user enters a programming-related prompt.
 The frontend sends the request to the FastAPI backend.
@@ -153,24 +125,28 @@ The Google GenAI SDK sends the prompt to Gemini.
 Gemini 2.5 Flash generates the response.
 The backend streams the generated content.
 The frontend displays the AI response.
-💻 Local Installation
+
+###💻 Local Installation
 Prerequisites
 Python 3.12+
 Git
 Gemini API key
 Modern web browser
+
 1. Clone the Repository
 git clone https://github.com/Harjotsingh00/codevibe-ai.git
 cd codevibe-ai
+
 2. Create a Virtual Environment
 Windows
 python -m venv .venv
 .venv\Scripts\activate
+
 3. Install Dependencies
 pip install -r backend\requirements.txt
 🔑 API Key Configuration
 
-Create:
+### Create:
 
 backend/.env
 
@@ -208,7 +184,7 @@ Accepts a user message and generates an AI response through Gemini.
 
 The backend supports streaming generated content back to the frontend.
 
-☁️ AWS Lambda Deployment
+### ☁️ AWS Lambda Deployment
 
 CodeVibe AI has been designed to support serverless deployment using AWS Lambda.
 
@@ -249,7 +225,7 @@ AWS Deployment Architecture
                     ┌────────────────────┐
                     │  Google Gemini API │
                     └────────────────────┘
-🧪 Deployment Validation
+### 🧪 Deployment Validation
 
 Before AWS deployment, the Lambda environment was validated locally.
 
